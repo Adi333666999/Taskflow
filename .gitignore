@@ -5,3 +5,11 @@
 *.pyc
 .git
 __pycache__/
+actions-runner/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!dev.tfvars.example
