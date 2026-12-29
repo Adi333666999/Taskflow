@@ -17,8 +17,8 @@ spec:
     spec:
       containers:
         - name: taskflow
-          image: taskflow:1.0
-          imagePullPolicy: Never
+          image: airoli/taskflow:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 10000
           env:
