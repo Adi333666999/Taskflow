@@ -58,9 +58,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Check python syntax
+      - name: Run pytest unit tests
         run: |
           python -m py_compile app.py
+          pytest -v
 
       - name: Log in to Docker Hub
         uses: docker/login-action@v3
@@ -72,6 +73,15 @@ jobs:
         run: |
           docker build -t airoli/taskflow:latest .
           docker tag airoli/taskflow:latest airoli/taskflow:${{ github.sha }}
+
+      - name: Test Nginx + docker compose
+        env: 
+          DATABASE_URL: "postgresql://test:test@localhost:5432/test"
+        run: |
+          docker compose up -d --no-build
+          sleep 3
+          curl -f -i http://localhost/healthz | grep -i "Server: nginx"
+          docker compose down
 
       - name: Push Docker image
         run: |
