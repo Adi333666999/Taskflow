@@ -1,8 +1,10 @@
 from flask import Flask, jsonify, request
+from prometheus_flask_exporter import PrometheusMetrics
 import psycopg2
 import os
 
 app = Flask(__name__)
+metrics = PrometheusMetrics(app)
 
 @app.route('/healthz', methods=['GET'])
 def healthz():
